@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Système de Trafic Urbain Intelligent - IA</title>
+    <meta name="author" content="CHOAIB EL HACHIMI" >
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 id="mainTitle">🚦 Système de Trafic Urbain Intelligent - IA</h1>
+            <div class="header-controls">
+                <button class="btn" id="startBtn">▶️ <span data-lang="start">Démarrer</span></button>
+                <button class="btn btn-danger" id="stopBtn">⏸️ <span data-lang="pause">Pause</span></button>
+                <button class="btn btn-secondary" id="viewModeBtn">🎨 <span data-lang="viewMode">Mode Vue</span></button>
+                <button class="btn btn-secondary" id="themeBtn">☀️ <span data-lang="theme">Mode Clair</span></button>
+                <button class="btn btn-secondary" id="langBtn">🌐 English</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div>
+            <h2 id="heroTitle">Gestion Intelligente du Trafic</h2>
+            <p id="heroDesc">Simulation en temps réel d'un système de gestion du trafic urbain basé sur l'intelligence artificielle pour optimiser la fluidité et réduire les embouteillages</p>
+            <button class="btn" onclick="document.querySelector('.simulation-section').scrollIntoView({behavior: 'smooth'})">
+                🚀 <span data-lang="launch">Lancer la simulation</span>
+            </button>
+        </div>
+    </section>
+
+    <section class="simulation-section">
+        <div class="simulation-container">
+            <h2 class="section-title" data-lang="simTitle">Simulation Interactive</h2>
+            <p class="section-subtitle" data-lang="simSubtitle">Contrôlez et observez le système en temps réel</p>
+
+            <div class="simulation-grid">
+                <div class="control-panel">
+                    <h3>⚙️ <span data-lang="controls">Contrôles</span></h3>
+                    
+                    <div class="control-group">
+                        <label>
+                            <span data-lang="density">Densité du trafic</span>
+                            <span class="control-value" id="densityValue">50</span>
+                        </label>
+                        <input type="range" id="densitySlider" min="10" max="100" value="50">
+                    </div>
+
+                    <div class="control-group">
+                        <label>
+                            <span data-lang="speed">Vitesse de simulation</span>
+                            <span class="control-value" id="speedValue">1</span>x
+                        </label>
+                        <input type="range" id="speedSlider" min="0.5" max="3" step="0.5" value="1">
+                    </div>
+
+                    <div class="control-group">
+                        <label><span data-lang="greenTime">Durée feu vert (sec)</span>
+                            <span class="control-value" id="greenTimeValue">5</span>
+                        </label>
+                        <input type="range" id="greenTimeSlider" min="3" max="10" value="5">
+                    </div>
+
+                    <div class="control-group">
+                        <label style="margin-bottom: 10px;"><span data-lang="aiMode">Mode IA</span></label>
+                        <div class="mode-selector">
+                            <button class="mode-btn active" data-mode="ai">🤖 <span data-lang="adaptive">IA Adaptative</span></button>
+                            <button class="mode-btn" data-mode="fixed">⏱️ <span data-lang="fixed">Temps Fixe</span></button>
+                            <button class="mode-btn" data-mode="manual">✋ <span data-lang="manual">Manuel</span></button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="canvas-container">
+                    <canvas id="trafficCanvas"></canvas>
+                </div>
+
+                <div class="stats-panel">
+                    <h3>📊 <span data-lang="stats">Statistiques</span></h3>
+                    
+                    <div class="stat-item">
+                        <div class="stat-label" data-lang="vehicles">Véhicules en circulation</div>
+                        <div class="stat-value" id="vehicleCount">0</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label" data-lang="waitTime">Temps d'attente moyen</div>
+                        <div class="stat-value" id="avgWaitTime">0s</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label" data-lang="efficiency">Efficacité du système</div>
+                        <div class="stat-value" id="efficiency">0%</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-label" data-lang="congestion">Embouteillages détectés</div>
+                        <div class="stat-value" id="congestionCount">0</div>
+                    </div>
+
+                    <h3 style="margin-top: 30px;">🚦 <span data-lang="lightState">État des feux</span></h3>
+                    <div class="traffic-light-status">
+                        <div class="light-indicator light-red" id="lightNorth">
+                            <div>↑ N</div>
+                            <div style="font-size: 10px;" data-lang="north">Nord</div>
+                        </div>
+                        <div class="light-indicator light-red" id="lightSouth">
+                            <div>↓ S</div>
+                            <div style="font-size: 10px;" data-lang="south">Sud</div>
+                        </div>
+                        <div class="light-indicator light-green" id="lightEast">
+                            <div>→ E</div>
+                            <div style="font-size: 10px;" data-lang="east">Est</div>
+                        </div>
+                        <div class="light-indicator light-green" id="lightWest">
+                            <div>← W</div>
+                            <div style="font-size: 10px;" data-lang="west">Ouest</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="info-section">
+        <h2 class="section-title" data-lang="howWorks">Comment fonctionne le système ?</h2>
+        <p class="section-subtitle" data-lang="advancedTech">Technologie d'intelligence artificielle avancée</p>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="icon">🎯</div>
+                <h3 data-lang="detection">Détection en Temps Réel</h3>
+                <p data-lang="detectionDesc">Des capteurs IoT et caméras IA détectent le nombre de véhicules, la vitesse moyenne et les files d'attente à chaque intersection.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">🧠</div>
+                <h3 data-lang="analysis">Analyse Prédictive</h3>
+                <p data-lang="analysisDesc">L'IA analyse les patterns de trafic, prédit les embouteillages et ajuste les feux en conséquence pour optimiser le flux.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">⚡</div>
+                <h3 data-lang="optimization">Optimisation Dynamique</h3>
+                <p data-lang="optimizationDesc">Le système ajuste automatiquement la durée des feux verts selon la densité du trafic pour maximiser la fluidité.</p>
+            </div>
+
+            <div class="info-card">
+                <div class="icon">📡</div>
+                <h3 data-lang="communication">Communication V2X</h3>
+                <p data-lang="communicationDesc">Les véhicules connectés communiquent avec le système pour une coordination parfaite et une réduction des accidents.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features-section">
+        <h2 class="section-title" data-lang="benefits">Avantages du Système</h2>
+        <p class="section-subtitle" data-lang="measurable">Des bénéfices mesurables pour la ville</p>
+
+        <div class="features-grid">
+            <div class="feature-item">
+                <div class="feature-icon">🚗</div>
+                <div class="feature-text">
+                    <h4 data-lang="reduction">Réduction des embouteillages</h4>
+                    <p data-lang="reductionDesc">Jusqu'à 40% de réduction du temps d'attente aux intersections grâce à l'optimisation IA des cycles de feux.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🌱</div>
+                <div class="feature-text">
+                    <h4 data-lang="emissions">Baisse des émissions CO₂</h4>
+                    <p data-lang="emissionsDesc">Diminution de 25% des émissions polluantes en réduisant les arrêts et démarrages fréquents des véhicules.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">⏱️</div>
+                <div class="feature-text">
+                    <h4 data-lang="timeGain">Gain de temps</h4>
+                    <p data-lang="timeGainDesc">Économie moyenne de 15 minutes par trajet en heures de pointe pour les usagers de la ville.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">🛡️</div>
+                <div class="feature-text">
+                    <h4 data-lang="safety">Amélioration de la sécurité</h4>
+                    <p data-lang="safetyDesc">Réduction de 30% des accidents aux intersections grâce à une meilleure coordination du trafic.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <div class="feature-text">
+                    <h4 data-lang="energy">Économies d'énergie</h4>
+                    <p data-lang="energyDesc">Réduction de 20% de la consommation de carburant des véhicules grâce à une circulation plus fluide.</p>
+                </div>
+            </div>
+
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">
+                    <h4 data-lang="data">Données analytiques</h4>
+                    <p data-lang="dataDesc">Collecte et analyse de données pour améliorer continuellement le système et planifier les infrastructures.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <h3 class="footer-title">💼 <span data-lang="developer">Développeur du Projet</span></h3>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="icon">👤</span>
+                    <span>EL HACHIMI CHOAIB</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📧</span>
+                    <span>choaib.elhachimi.6@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📱</span>
+                    <span>0661585625</span>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2024 <span data-lang="copyright">Système de Trafic Urbain Intelligent</span></p>
+                <p data-lang="aiSim">Simulation basée sur l'Intelligence Artificielle</p>
+            </div>
+        </div>
+    </footer>
+<script src="script.js"></script>
+</body>
+</html>
